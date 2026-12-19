@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>TEAM BRAZIL OFC | Store</title>
+<title>TEAM BRAZIL OFC × LOREX XIT</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Permanent+Marker&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
@@ -46,6 +46,15 @@
     --glow-a:rgba(0,255,65,.35); --glow-b:rgba(0,255,65,.25);
     --aurora-1:rgba(0,255,65,.16); --aurora-2:rgba(0,255,65,.10); --aurora-3:rgba(255,255,255,.04);
   }
+  body[data-theme="lorex"]{
+    --bg:#02040f; --panel:#050a1e; --panel-2:#081030;
+    --yellow:#2b6cff; --yellow-d:#1e4fd8;
+    --green:#9bd4ff; --green-d:#4da3ff;
+    --white:#f2f8ff; --muted:#8ea8d8;
+    --line:rgba(43,108,255,.35); --line-g:rgba(155,212,255,.35);
+    --glow-a:rgba(43,108,255,.55); --glow-b:rgba(155,212,255,.45);
+    --aurora-1:rgba(43,108,255,.25); --aurora-2:rgba(155,212,255,.18); --aurora-3:rgba(255,255,255,.06);
+  }
 
   *{margin:0;padding:0;box-sizing:border-box;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
@@ -82,11 +91,47 @@
   .brand-logo.small .l1{font-size:15px}
   .brand-logo.small .l2{font-size:16px}
 
+  /* EVENT BANNER */
+  .event-banner{
+    position:relative; margin-top:10px; border-radius:22px; overflow:hidden;
+    border:1px solid rgba(43,108,255,.55);
+    background:
+      radial-gradient(300px 180px at 80% 20%, rgba(43,108,255,.35), transparent 65%),
+      radial-gradient(260px 160px at 15% 90%, rgba(155,212,255,.18), transparent 65%),
+      linear-gradient(145deg,#030718,#01030a);
+    padding:22px 18px 20px; cursor:pointer;
+    box-shadow:0 0 45px -10px rgba(43,108,255,.55), inset 0 0 30px rgba(43,108,255,.15);
+    animation:revealUp .5s ease both;
+  }
+  .event-banner::before{
+    content:""; position:absolute; inset:-2px; border-radius:24px; z-index:0;
+    background:conic-gradient(from var(--ang,0deg), transparent 0 65%, #2b6cff 82%, #9bd4ff 94%, transparent 100%);
+    animation:borderSpin 4.5s linear infinite; opacity:.6; filter:blur(3px);
+  }
+  .event-banner > *{position:relative;z-index:2}
+  @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+  @keyframes borderSpin{to{--ang:360deg}}
+
+  .event-lightning{position:absolute; inset:0; width:100%; height:100%; z-index:1; pointer-events:none; opacity:.55}
+  .event-lightning path{stroke:#7fc0ff; stroke-width:2; fill:none; stroke-linecap:round; filter:drop-shadow(0 0 6px #2b6cff) drop-shadow(0 0 14px #9bd4ff); stroke-dasharray:180; stroke-dashoffset:180; animation:bolt 2.4s ease-in-out infinite}
+  .event-lightning path:nth-child(2){ animation-delay:.4s; stroke:#ffffff; }
+  .event-lightning path:nth-child(3){ animation-delay:.9s; stroke:#2b6cff; }
+  @keyframes bolt{0%,70%{stroke-dashoffset:180; opacity:.2}78%{stroke-dashoffset:0; opacity:1}84%{stroke-dashoffset:0; opacity:.6}92%{stroke-dashoffset:0; opacity:1}100%{stroke-dashoffset:-180; opacity:0}}
+
+  .event-tag{display:inline-flex; align-items:center; gap:6px; font-family:'Orbitron',sans-serif; font-size:9.5px; letter-spacing:1.5px; color:#9bd4ff; border:1px solid rgba(155,212,255,.45); background:rgba(43,108,255,.12); padding:4px 10px; border-radius:999px; margin-bottom:12px; text-shadow:0 0 10px rgba(155,212,255,.6)}
+  .event-tag i{color:#2b6cff; animation:blink 1.2s infinite}
+  .event-title{font-family:'Permanent Marker',cursive; font-size:26px; line-height:1.15; color:#fff; transform:skewX(-6deg); text-shadow:3px 3px 0 #000, 0 0 22px rgba(43,108,255,.85); letter-spacing:.5px; margin-bottom:6px}
+  .event-title .x{color:#9bd4ff; font-size:22px; vertical-align:middle; text-shadow:0 0 18px #2b6cff}
+  .event-title .lorex{display:inline-block; color:#2b6cff; text-shadow:3px 3px 0 #000, 0 0 26px #2b6cff, 0 0 40px rgba(155,212,255,.7); animation:lorexGlow 2.2s ease-in-out infinite alternate}
+  @keyframes lorexGlow{from{filter:drop-shadow(0 0 6px rgba(43,108,255,.7))}to{filter:drop-shadow(0 0 18px rgba(155,212,255,.95))}}
+  .event-sub{font-size:12px; color:#9db8e6; line-height:1.7; margin-bottom:14px; max-width:300px}
+  .event-cta{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:12px; background:linear-gradient(135deg,#1e4fd8,#2b6cff,#9bd4ff); color:#02040f; font-weight:900; font-size:12.5px; box-shadow:0 0 22px rgba(43,108,255,.55), inset 0 1px 0 rgba(255,255,255,.4); transition:.2s}
+  .event-banner:hover .event-cta{ transform:translateY(-2px); filter:brightness(1.1); }
+  .event-beast{position:absolute; inset-inline-start:-10px; bottom:-6px; width:130px; height:130px; z-index:1; opacity:.55; pointer-events:none; filter:drop-shadow(0 0 14px rgba(43,108,255,.7))}
+
   .auth-screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 0 44px;gap:22px;animation:revealUp .6s ease both}
   .auth-card{width:100%;max-width:420px;position:relative;background:linear-gradient(160deg,rgba(18,18,18,.94),rgba(6,6,6,.97));border-radius:24px;padding:24px 18px 22px;box-shadow:0 0 50px rgba(0,0,0,.85), inset 0 0 0 1px rgba(255,255,255,.03);overflow:hidden}
   .auth-card::before{content:"";position:absolute;inset:-2px;border-radius:26px;z-index:-1;background:conic-gradient(from var(--ang,0deg), transparent 0 60%, var(--yellow) 78%, var(--green) 92%, transparent 100%);animation:borderSpin 5s linear infinite;opacity:.55;filter:blur(2px)}
-  @property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
-  @keyframes borderSpin{to{--ang:360deg}}
   .auth-tabs{display:flex;background:#0a0a0a;border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:18px;position:relative;z-index:1}
   .auth-tab{flex:1;padding:11px;border-radius:11px;border:none;background:transparent;color:var(--muted);font-weight:800;font-size:13px;cursor:pointer;transition:.25s}
   .auth-tab.active{background:linear-gradient(135deg,var(--yellow),var(--yellow-d));color:#141000;box-shadow:0 0 18px var(--glow-a)}
@@ -122,6 +167,8 @@
   .search i{color:var(--muted);font-size:14px}
   .search input{flex:1;background:transparent;border:none;outline:none;color:var(--white);font-size:13.5px;font-weight:600}
   .search input::placeholder{color:var(--muted)}
+  .search-clear{background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:14px;display:none}
+  .search-clear.show{display:block}
 
   .hud-strip{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 4px;padding:8px 12px;border-radius:12px;background:rgba(10,10,10,.75);border:1px solid var(--line);font-family:'Orbitron',sans-serif;font-size:9.5px;letter-spacing:.5px;color:var(--muted);backdrop-filter:blur(8px);overflow:hidden;position:relative}
   .hud-strip::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg, transparent, var(--glow-a), transparent);transform:translateX(-100%);animation:hudSweep 4s linear infinite;opacity:.35;pointer-events:none}
@@ -135,6 +182,11 @@
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:800;border:1px solid var(--line);background:#0b0b0b;color:var(--muted);cursor:pointer;transition:.2s;white-space:nowrap}
   .chip.active{background:linear-gradient(135deg,var(--yellow),var(--yellow-d));color:#141000;border-color:transparent;box-shadow:0 0 18px var(--glow-a)}
+
+  /* SORT BAR */
+  .sort-bar{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+  .sort-btn{padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0b0b;color:var(--muted);font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap;transition:.2s}
+  .sort-btn.active{border-color:var(--green);color:var(--green);background:rgba(22,198,12,.08)}
 
   .hero{position:relative;border-radius:22px;overflow:hidden;margin-top:10px;border:1px solid var(--line);background:linear-gradient(145deg,#0d0d0d,#060606);padding:24px 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;box-shadow:0 18px 44px -18px rgba(0,0,0,.9);animation:revealUp .5s ease both}
   .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(240px 150px at 85% 12%, var(--glow-a), transparent 65%),radial-gradient(260px 170px at 10% 100%, var(--glow-b), transparent 65%)}
@@ -161,6 +213,9 @@
   .app-card:hover{transform:translateY(-4px);border-color:var(--yellow);box-shadow:0 16px 30px -14px var(--glow-a)}
   .app-card:hover::before{opacity:1}
   .app-card > *{position:relative;z-index:1}
+  .fav-dot{position:absolute;top:8px;left:8px;font-size:12px;color:var(--muted);z-index:3;transition:.2s}
+  .fav-dot.active{color:var(--red);filter:drop-shadow(0 0 6px var(--red))}
+
   .app-icon{width:62px;height:62px;border-radius:16px;margin:0 auto 10px;background:linear-gradient(145deg,#141414,#080808);border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
   .app-icon img{width:100%;height:100%;object-fit:cover}
   .app-icon i{font-size:25px;color:var(--green)}
@@ -173,7 +228,10 @@
   .app-row .app-icon i{font-size:19px}
   .app-row-info{flex:1;min-width:0}
   .app-row-info h4{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .app-row-info p{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .app-row-info p{font-size:10.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:8px}
+  .app-row-actions{display:flex;align-items:center;gap:6px}
+  .row-fav-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#121212;color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:.2s}
+  .row-fav-btn.active{color:var(--red);border-color:rgba(255,59,78,.5);background:rgba(255,59,78,.1)}
   .app-row-btn{padding:7px 14px;border-radius:10px;border:none;font-family:'Cairo';font-weight:800;font-size:11.5px;background:linear-gradient(135deg,var(--green),var(--green-d));color:#03140b;cursor:pointer}
 
   .empty{border:1.5px dashed var(--line);border-radius:18px;padding:26px 16px;text-align:center;background:linear-gradient(160deg, rgba(255,255,255,.02), transparent 70%);position:relative;overflow:hidden}
@@ -197,7 +255,6 @@
   .slot-txt{font-size:11px;font-weight:800;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .slot-sub{font-size:9.5px;color:var(--muted)}
   @keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
-
   .slot-filled{border-style:solid;border-color:var(--yellow);cursor:pointer;background:linear-gradient(145deg, rgba(255,212,0,.06), transparent)}
   .slot-filled::before{opacity:.75}
   .slot-filled .slot-txt{color:var(--yellow)}
@@ -240,7 +297,12 @@
   @keyframes pulseWarn{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.9)}}
 
   .detail-desc{font-size:12.5px;color:#c6cfc6;line-height:1.85;margin-bottom:18px;white-space:pre-line}
-  .btn-install{width:100%;padding:15px;border:none;border-radius:14px;cursor:pointer;background:linear-gradient(135deg,var(--green),var(--green-d));color:#03140b;font-family:'Cairo';font-weight:900;font-size:15px;box-shadow:0 0 24px var(--glow-b)}
+  .detail-actions{display:flex;gap:10px;margin-bottom:10px}
+  .btn-sub{flex:1;padding:12px;border-radius:12px;border:1px solid var(--line);background:#121212;color:var(--white);font-family:'Cairo';font-weight:800;font-size:12.5px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:.2s}
+  .btn-sub:hover{border-color:var(--yellow)}
+  .btn-sub.fav-active{color:var(--red);border-color:rgba(255,59,78,.5);background:rgba(255,59,78,.08)}
+
+  .btn-install{width:100%;padding:15px;border:none;border-radius:14px;cursor:pointer;background:linear-gradient(135deg,var(--green),var(--green-d));color:#03140b;font-family:'Cairo';font-weight:900;font-size:15px;box-shadow:0 0 24px var(--glow-b);position:relative;overflow:hidden}
   .btn-install:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
 
   .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.84);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
@@ -262,15 +324,15 @@
   .profile-avatar{width:78px;height:78px;border-radius:50%;margin:0 auto 12px;background:linear-gradient(145deg,#141414,#080808);border:1px solid var(--line);display:grid;place-items:center;font-size:28px;color:var(--yellow);box-shadow:0 0 28px -6px var(--glow-a);position:relative;z-index:1;animation:floatY 4s ease-in-out infinite}
   .profile-box h3{font-size:16px;font-weight:900;margin-bottom:3px;position:relative;z-index:1}
   .profile-box p{font-size:11px;color:var(--muted);margin-bottom:16px;position:relative;z-index:1}
-  .stat-row{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px;position:relative;z-index:1}
-  .stat-card{background:#0b0b0b;border:1px solid var(--line);border-radius:12px;padding:12px}
-  .stat-card b{display:block;font-size:18px;color:var(--yellow);font-family:'Orbitron',sans-serif}
-  .stat-card span{font-size:10px;color:var(--muted)}
+  .stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;position:relative;z-index:1}
+  .stat-card{background:#0b0b0b;border:1px solid var(--line);border-radius:12px;padding:12px 6px}
+  .stat-card b{display:block;font-size:17px;color:var(--yellow);font-family:'Orbitron',sans-serif}
+  .stat-card span{font-size:9.5px;color:var(--muted)}
   .profile-section-title{font-size:11px;font-weight:800;color:var(--muted);text-align:start;margin:14px 0 8px;position:relative;z-index:1;display:flex;align-items:center;gap:6px}
-  .theme-mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;position:relative;z-index:1}
-  .theme-mini{height:38px;border-radius:11px;border:2px solid transparent;cursor:pointer;transition:.2s;position:relative}
+  .theme-mini-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px;position:relative;z-index:1}
+  .theme-mini{height:36px;border-radius:11px;border:2px solid transparent;cursor:pointer;transition:.2s;position:relative}
   .theme-mini.active{border-color:#fff;transform:scale(1.05)}
-  .profile-note{font-size:10.5px;color:var(--muted);line-height:1.7;background:rgba(255,255,255,.02);border:1px dashed var(--line);border-radius:12px;padding:10px;margin-bottom:14px;position:relative;z-index:1}
+  .fav-list-wrap{text-align:start;margin-bottom:14px;position:relative;z-index:1}
   .logout-btn{width:100%;padding:13px;border-radius:12px;border:1px solid rgba(255,59,78,.35);background:rgba(255,59,78,.08);color:var(--red);font-family:'Cairo';font-weight:900;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;z-index:1}
 
   #toast{position:fixed;bottom:104px;left:50%;transform:translate(-50%,30px);z-index:300;padding:11px 20px;border-radius:12px;background:#0d0d0d;border:1px solid var(--yellow);color:var(--yellow);font-size:12.5px;font-weight:800;opacity:0;transition:.3s;pointer-events:none;box-shadow:0 0 24px var(--glow-a);white-space:nowrap}
@@ -284,6 +346,7 @@
     .brand-logo .l1{font-size:22px}
     .brand-logo .l2{font-size:26px}
     .slot-grid{grid-template-columns:1fr}
+    .event-title{font-size:22px}
   }
 </style>
 </head>
@@ -343,7 +406,7 @@
     <div class="auth-power">
       <span><i class="fa-solid fa-bolt"></i>LIVE ENGINE</span>
       <span><i class="fa-solid fa-shield-halved"></i>LOCAL VAULT</span>
-      <span><i class="fa-solid fa-palette"></i>4 THEMES</span>
+      <span><i class="fa-solid fa-palette"></i>5 THEMES</span>
     </div>
   </section>
 
@@ -369,6 +432,7 @@
       <div class="search">
         <i class="fa-solid fa-magnifying-glass"></i>
         <input id="searchInput" type="text" placeholder="ابحث في المتجر..." autocomplete="off">
+        <button class="search-clear" id="searchClear" onclick="clearSearch()" aria-label="مسح"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
       <div class="hud-strip">
@@ -381,6 +445,29 @@
     </header>
 
     <main id="view-home" class="view active">
+
+      <div class="event-banner" onclick="openEventModal()">
+        <svg class="event-lightning" viewBox="0 0 300 160" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M20 10 L60 55 L45 60 L95 110 L78 112 L130 155" />
+          <path d="M280 15 L235 60 L252 65 L200 115 L218 120 L170 155" />
+          <path d="M150 0 L140 40 L158 44 L132 92" />
+        </svg>
+
+        <svg class="event-beast" viewBox="0 0 200 200" aria-hidden="true">
+          <path d="M30 170 C20 120 35 80 55 55 L48 25 L78 48 C90 42 110 42 122 48 L152 25 L145 55 C165 80 180 120 170 170 Z" fill="#0a1a44" stroke="#2b6cff" stroke-width="3"/>
+          <path d="M70 95 L90 88 L86 104 Z" fill="#9bd4ff"/>
+          <path d="M130 95 L110 88 L114 104 Z" fill="#9bd4ff"/>
+          <path d="M75 125 L90 118 L100 130 L110 118 L125 125 L118 140 L100 132 L82 140 Z" fill="#2b6cff" opacity="0.8"/>
+        </svg>
+
+        <span class="event-tag"><i class="fa-solid fa-bolt"></i> حدث تعاقد رسمي</span>
+        <h2 class="event-title">
+          TEAM BRAZIL-OFC <span class="x">X</span> <span class="lorex">亗 LOREX XIT 亗</span>
+        </h2>
+        <p class="event-sub">اتحاد الأساطير — ملفات حصرية، جودة، وقوة لا تُقهر ⚡</p>
+        <div class="event-cta"><i class="fa-solid fa-fire"></i> اكتشف الحدث</div>
+      </div>
+
       <div class="chips" id="categoryChips">
         <div class="chip active" data-cat="all">الكل</div>
         <div class="chip" data-cat="games">ألعاب</div>
@@ -400,12 +487,12 @@
           <div class="l1">TEAM BRAZIL</div>
           <div class="l2">OFC</div>
         </div>
-        <span class="hero-badge">LIVE // NEW DROP</span>
-        <p>ملفات التعديل على Free Fire متاحة الآن داخل المتجر.</p>
+        <span class="hero-badge">LIVE // V2.0 PRO</span>
+        <p>ملفات التعديل + تيليجرام ويب المدفوع + بروكسي إيم بوت — مع نظام المفضلة والعدادات.</p>
         <div class="hero-stats">
           <div class="hero-stat"><i class="fa-solid fa-cube"></i> <b id="heroApps">0</b> عنصر</div>
           <div class="hero-stat"><i class="fa-solid fa-layer-group"></i> <b id="heroCats">0</b> قسم</div>
-          <div class="hero-stat"><i class="fa-solid fa-bolt"></i> <b>V1.1</b></div>
+          <div class="hero-stat"><i class="fa-solid fa-bolt"></i> <b>V2.0</b></div>
         </div>
       </div>
 
@@ -469,7 +556,12 @@
 
     <main id="view-apps" class="view">
       <section class="section" style="margin-top:14px">
-        <div class="section-head"><h3><i class="fa-solid fa-mobile-screen"></i> التطبيقات</h3><span>APPS</span></div>
+        <div class="section-head"><h3><i class="fa-solid fa-mobile-screen"></i> التطبيقات والمودات</h3><span>APPS</span></div>
+        <div class="sort-bar" id="appsSortBar">
+          <button class="sort-btn active" onclick="setSort('newest')">الأحدث</button>
+          <button class="sort-btn" onclick="setSort('downloads')">الأكثر تحميلاً</button>
+          <button class="sort-btn" onclick="setSort('name')">حسب الاسم</button>
+        </div>
         <div id="appsListArea"></div>
       </section>
     </main>
@@ -477,6 +569,11 @@
     <main id="view-search" class="view">
       <section class="section" style="margin-top:14px">
         <div class="section-head"><h3><i class="fa-solid fa-magnifying-glass"></i> نتائج البحث</h3><span id="searchCount">0</span></div>
+        <div class="sort-bar" id="searchSortBar">
+          <button class="sort-btn active" onclick="setSort('newest')">الأحدث</button>
+          <button class="sort-btn" onclick="setSort('downloads')">الأكثر تحميلاً</button>
+          <button class="sort-btn" onclick="setSort('name')">حسب الاسم</button>
+        </div>
         <div id="searchResultsArea"></div>
       </section>
     </main>
@@ -488,9 +585,13 @@
         <p id="profileMeta">عضو في TEAM BRAZIL OFC</p>
 
         <div class="stat-row">
-          <div class="stat-card"><b id="statApps">0</b><span>التطبيقات في المتجر</span></div>
-          <div class="stat-card"><b id="statCats">0</b><span>التصنيفات النشطة</span></div>
+          <div class="stat-card"><b id="statApps">0</b><span>العناصر</span></div>
+          <div class="stat-card"><b id="statFavs">0</b><span>المفضلة</span></div>
+          <div class="stat-card"><b id="statCats">0</b><span>التصنيفات</span></div>
         </div>
+
+        <div class="profile-section-title"><i class="fa-solid fa-heart" style="color:var(--red)"></i> قائمة المفضلة</div>
+        <div class="fav-list-wrap" id="profileFavList"></div>
 
         <div class="profile-section-title"><i class="fa-solid fa-palette"></i> الثيم الحالي</div>
         <div class="theme-mini-grid">
@@ -498,10 +599,7 @@
           <button class="theme-mini" data-theme-mini="cyber" style="background:linear-gradient(135deg,#00f0ff,#a855f7)" onclick="setTheme('cyber')" title="سايبر"></button>
           <button class="theme-mini" data-theme-mini="crimson" style="background:linear-gradient(135deg,#ff3b4e,#ff8a00)" onclick="setTheme('crimson')" title="كريمسون"></button>
           <button class="theme-mini" data-theme-mini="matrix" style="background:linear-gradient(135deg,#00ff41,#00c832)" onclick="setTheme('matrix')" title="ماتريكس"></button>
-        </div>
-
-        <div class="profile-note">
-          المتجر للعرض فقط. تتم إدارة الإضافات مركزياً، ولا يمكن إضافة تطبيقات من هذه الواجهة.
+          <button class="theme-mini" data-theme-mini="lorex" style="background:linear-gradient(135deg,#2b6cff,#9bd4ff)" onclick="setTheme('lorex')" title="لوريكس"></button>
         </div>
 
         <button class="logout-btn" onclick="logout()">
@@ -528,6 +626,7 @@
   </div>
 </div>
 
+<!-- THEME MODAL -->
 <div class="modal-overlay" id="themeOverlay">
   <div class="modal">
     <h3><i class="fa-solid fa-palette"></i> ثيمات النظام</h3>
@@ -549,21 +648,80 @@
         <span class="swatch" style="background:linear-gradient(135deg,#00ff41,#003b12)"></span>
         <span><b>ماتريكس</b><small>أخضر نيون</small></span>
       </button>
+      <button class="theme-card" data-theme-btn="lorex" onclick="setTheme('lorex')">
+        <span class="swatch" style="background:linear-gradient(135deg,#2b6cff,#9bd4ff)"></span>
+        <span><b>LOREX</b><small>أزرق كهربائي</small></span>
+      </button>
     </div>
     <button type="button" class="btn-cancel" onclick="closeThemeModal()">إغلاق</button>
+  </div>
+</div>
+
+<!-- EVENT MODAL -->
+<div class="modal-overlay" id="eventOverlay">
+  <div class="modal" style="border-color:rgba(43,108,255,.55)">
+    <h3 style="color:#9bd4ff"><i class="fa-solid fa-bolt"></i> حدث التعاقد الرسمي</h3>
+    <p class="modal-sub">TEAM BRAZIL-OFC × 亗 LOREX XIT 亗</p>
+
+    <div style="text-align:center;margin-bottom:16px">
+      <div style="font-family:'Permanent Marker',cursive;font-size:22px;color:#fff;transform:skewX(-6deg);text-shadow:2px 2px 0 #000,0 0 18px #2b6cff;line-height:1.3">
+        TEAM BRAZIL-OFC <span style="color:#9bd4ff">X</span> <span style="color:#2b6cff">亗 LOREX XIT 亗</span>
+      </div>
+      <p style="font-size:11.5px;color:#9db8e6;margin-top:8px;line-height:1.7">
+        تحالف أسطوري بين عمالقة التعديل. كل ما هو حصري من LOREX XIT تجده هنا.
+      </p>
+    </div>
+
+    <div style="display:grid;gap:9px;margin-bottom:14px">
+      <button onclick="closeEventModal(); openDetail('app_vali_mods_v112')" style="text-align:start;padding:12px;border-radius:12px;border:1px solid rgba(43,108,255,.4);background:rgba(43,108,255,.08);color:#e8f2ff;font-family:'Cairo';font-weight:800;font-size:12.5px;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+        <span>⚡ VALI MODS V112 — FULL SAFE</span><i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <button onclick="closeEventModal(); openDetail('app_xit_drag_80_fadly')" style="text-align:start;padding:12px;border-radius:12px;border:1px solid rgba(43,108,255,.4);background:rgba(43,108,255,.08);color:#e8f2ff;font-family:'Cairo';font-weight:800;font-size:12.5px;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+        <span>🎯 XIT DRAG SETTINGS 80%</span><i class="fa-solid fa-arrow-left"></i>
+      </button>
+      <button onclick="setTheme('lorex'); closeEventModal();" style="text-align:start;padding:12px;border-radius:12px;border:1px solid rgba(155,212,255,.45);background:rgba(155,212,255,.1);color:#9bd4ff;font-family:'Cairo';font-weight:900;font-size:12.5px;cursor:pointer;display:flex;justify-content:space-between;align-items:center">
+        <span>🎨 تفعيل ثيم LOREX XIT</span><i class="fa-solid fa-palette"></i>
+      </button>
+    </div>
+
+    <button type="button" class="btn-cancel" onclick="closeEventModal()">إغلاق</button>
+  </div>
+</div>
+
+<!-- FOLLOW GATE MODAL (إلزامي قبل كل تحميل) -->
+<div class="modal-overlay" id="followOverlay">
+  <div class="modal" style="border-color:var(--yellow)">
+    <h3><i class="fa-brands fa-whatsapp" style="color:#25d366"></i> خطوة مطلوبة قبل التحميل</h3>
+    <p class="modal-sub">لفتح رابط التحميل، يرجى متابعة القناتين الرسميتين أولاً ثم الضغط على زر التحميل.</p>
+
+    <div style="display:grid;gap:10px;margin-bottom:16px">
+      <button id="btnFollowBrazil" onclick="markFollowed('brazil', 'https://whatsapp.com/channel/0029VbBnLG6DTkK1U1sZIt3p')" style="text-align:start;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(255,212,0,.08);color:var(--white);font-family:'Cairo';font-weight:800;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:.2s">
+        <span><i class="fa-brands fa-whatsapp" style="color:#25d366;margin-inline-end:6px"></i> متابعة قناة TEAM BRAZIL OFC</span>
+        <i id="icoFollowBrazil" class="fa-solid fa-arrow-up-right-from-square" style="color:var(--yellow)"></i>
+      </button>
+
+      <button id="btnFollowLorex" onclick="markFollowed('lorex', 'https://whatsapp.com/channel/0029Vb9WVbdKLaHwNMZFJo2x')" style="text-align:start;padding:13px 14px;border-radius:14px;border:1px solid rgba(43,108,255,.45);background:rgba(43,108,255,.1);color:#e8f2ff;font-family:'Cairo';font-weight:800;font-size:13px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;transition:.2s">
+        <span><i class="fa-brands fa-whatsapp" style="color:#25d366;margin-inline-end:6px"></i> متابعة قناة 亗 LOREX XIT 亗</span>
+        <i id="icoFollowLorex" class="fa-solid fa-arrow-up-right-from-square" style="color:#9bd4ff"></i>
+      </button>
+    </div>
+
+    <button id="btnUnlockDownload" class="btn-install" disabled onclick="proceedDownload()" style="margin-bottom:10px">
+      <i class="fa-solid fa-lock"></i> تابع القناتين لفتح التحميل
+    </button>
+    <button type="button" class="btn-cancel" onclick="closeFollowModal()">إلغاء</button>
   </div>
 </div>
 
 <div id="toast"></div>
 
 <script>
-/* =========================================
-   STORAGE KEYS
-   ========================================= */
-const K_ACC  = 'TB_ACCOUNTS_V1';
-const K_SES  = 'TB_SESSION_V1';
-const K_APPS = 'TB_STORE_APPS_V2';
+const K_ACC   = 'TB_ACCOUNTS_V1';
+const K_SES   = 'TB_SESSION_V1';
+const K_APPS  = 'TB_STORE_APPS_V3';
 const K_THEME = 'TB_THEME_V1';
+const K_FAVS  = 'TB_FAVS_V1';
+const K_DL    = 'TB_DOWNLOADS_V1';
 
 function load(key, fallback){
   try{
@@ -577,9 +735,6 @@ function save(key, value){
   try{ localStorage.setItem(key, JSON.stringify(value)); }catch(e){}
 }
 
-/* =========================================
-   SEED — VALI MODS + FADLY PACK
-   ========================================= */
 const SEED_APPS = [
   {
     id: 'app_vali_mods_v112',
@@ -638,7 +793,7 @@ const SEED_APPS = [
     url: 'https://www.mediafire.com/file/3017aazq78crzho/FADLY+FAKE+LAG+V1.zip/file',
     video: '',
     warning: '',
-    desc: 'FADLY FAKE LAG V1 — NO NEED KEY\n\n📥 LINK DOWNLOAD\n\nINFORMASI:\n• NO ROOT\n• NO VIRTUAL\n• NO SIZUKU\n• NO ADB\n\n[SALURAN RESMI ADMIN]\n> PRUEBEN Y COMPARTAN CON SUS AMIGOS Y EN SUS GRUPOS / COBA DAN BAGIKAN DENGAN TEMAN-TEMAN KALIAN DAN DI GRUP-GRUP KALIAN ❤️🙏',
+    desc: 'FADLY FAKE LAG V1 — NO NEED KEY\n\n📥 LINK DOWNLOAD\n\nINFORMASI:\n• NO ROOT\n• NO VIRTUAL\n• NO SIZUKU\n• NO ADB',
     createdAt: 1700000000005
   },
   {
@@ -650,31 +805,96 @@ const SEED_APPS = [
     url: 'https://www.mediafire.com/file/8mwzyvmnjbaszyz/XIT+DRAG+SETTINGS+80%25+OB56+@fadly.zip/file',
     video: '',
     warning: '',
-    desc: 'XIT DRAG SETTINGS 80% @fadly\n\n📥 LINK DOWNLOAD\n\nINFORMASI:\n• NO ROOT\n• NO VIRTUAL\n• NO PW\n• NO SHIZUKU\n\n[SALURAN RESMI ADMIN]\n#SHER SHEE KE GRUP ATU KE SALURAN LU BIAR PADA NYOBAIN',
+    desc: 'XIT DRAG SETTINGS 80% @fadly\n\n📥 LINK DOWNLOAD\n\nINFORMASI:\n• NO ROOT\n• NO VIRTUAL\n• NO PW\n• NO SHIZUKU',
     createdAt: 1700000000006
+  },
+  {
+    id: 'app_telegram_web_mod',
+    name: 'تيليجرام ويب — المدفوع مجاناً',
+    cat: 'apps',
+    icon: '',
+    meta: 'v12.9.0 • MOD',
+    url: 'https://www.mediafire.com/file/aon674pbyqpxyql/%25D8%25AA%25D9%258A%25D9%2584%25D9%258A%25D8%25AC%25D8%25B1%25D8%25A7%25D9%2585_%25D9%2588%25D9%258A%25D8%25A8.apk/file',
+    video: '',
+    warning: '',
+    desc: '⚙️ تيليجرام ويب :\n\n📦 رقم الإصدار: 12.9.0\n📱 يعمل من أندرويد 7 وما فوق\n⚙️ يعمل بمعمارية arm64-v8a + armeabi-v7a\n\n🔥 مميزات وضع الشبح 👻:\n✅ إخفاء علامة الاستلام\n✅ إخفاء مؤشر الكتابة\n✅ إظهار الرسائل المحذوفة\n✅ حفظ الوسائط السرية والقصص\n✅ فتح تيليجرام المميز\n\n━━━━━━━━━━━━━\nTEAM BRAZIL-OFC',
+    createdAt: 1700000000007
+  },
+  {
+    id: 'app_proxy_aimbot_pocoyo',
+    name: 'بروكسي إيم بوت — POCOYO7X',
+    cat: 'apps',
+    icon: '',
+    meta: 'PROXY • AIM BOT',
+    url: 'https://www.mediafire.com/file/85m8qecrttqto9c/POCOYO7X.apk/file',
+    video: '',
+    warning: '',
+    desc: '🎯 بروكسي إيم بوت — POCOYO7X\n\n📦 ملف APK\n\n• بروكسي + إيم بوت\n• يشتغل مع أدوات اللعب\n\n━━━━━━━━━━━━━\nTEAM BRAZIL-OFC',
+    createdAt: 1700000000008
   }
 ];
 
-let accounts = load(K_ACC, {});
-let session  = load(K_SES, null);
-let apps     = load(K_APPS, []);
+let accounts  = load(K_ACC, {});
+let session   = load(K_SES, null);
+let apps      = load(K_APPS, []);
+let favorites = load(K_FAVS, []);
+let downloads = load(K_DL, {});
 if(!Array.isArray(apps)) apps = [];
+if(!Array.isArray(favorites)) favorites = [];
 
 let currentUserKey = null;
 let authMode = 'login';
 let activeCategory = 'all';
 let currentSearch = '';
+let currentSort = 'newest';
 
 const THEMES = {
   brazil:  { label:'BR', name:'برازيل' },
   cyber:   { label:'CY', name:'سايبر' },
   crimson: { label:'CR', name:'كريمسون' },
-  matrix:  { label:'MX', name:'ماتريكس' }
+  matrix:  { label:'MX', name:'ماتريكس' },
+  lorex:   { label:'LX', name:'LOREX XIT' }
 };
 
-/* =========================================
-   HELPERS
-   ========================================= */
+function isFav(id){ return favorites.includes(id); }
+function toggleFav(id, e){
+  if(e) e.stopPropagation();
+  if(isFav(id)){
+    favorites = favorites.filter(x => x !== id);
+    toast('تمت الإزالة من المفضلة');
+  } else {
+    favorites.push(id);
+    toast('تمت الإضافة للمفضلة ❤️');
+  }
+  save(K_FAVS, favorites);
+  renderAll();
+  const detailOverlay = document.getElementById('detailOverlay');
+  if(detailOverlay.classList.contains('open')) openDetail(id);
+}
+
+function getDownloads(id){ return downloads[id] || 0; }
+function incDownloads(id){
+  downloads[id] = getDownloads(id) + 1;
+  save(K_DL, downloads);
+}
+
+function setSort(mode){
+  currentSort = mode;
+  document.querySelectorAll('.sort-btn').forEach(b=>{
+    b.classList.toggle('active', b.getAttribute('onclick').includes(`'${mode}'`));
+  });
+  renderApps();
+  renderSearch();
+}
+
+function sortList(list){
+  const copy = list.slice();
+  if(currentSort === 'newest') copy.sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+  if(currentSort === 'downloads') copy.sort((a,b) => getDownloads(b.id) - getDownloads(a.id));
+  if(currentSort === 'name') copy.sort((a,b) => (a.name||'').localeCompare(b.name||''));
+  return copy;
+}
+
 async function hashPass(pass){
   const raw = 'TMB::' + pass;
   try{
@@ -725,9 +945,6 @@ function emptyState(title, desc){
     </div>`;
 }
 
-/* =========================================
-   THEME ENGINE
-   ========================================= */
 function currentTheme(){
   const t = load(K_THEME, 'brazil');
   return THEMES[t] ? t : 'brazil';
@@ -742,24 +959,18 @@ function setTheme(theme, silent){
 }
 function updateThemeUI(){
   const t = currentTheme();
-  document.querySelectorAll('[data-theme-btn]').forEach(b=>{
-    b.classList.toggle('active', b.getAttribute('data-theme-btn') === t);
-  });
-  document.querySelectorAll('[data-theme-mini]').forEach(b=>{
-    b.classList.toggle('active', b.getAttribute('data-theme-mini') === t);
-  });
+  document.querySelectorAll('[data-theme-btn]').forEach(b=> b.classList.toggle('active', b.getAttribute('data-theme-btn') === t));
+  document.querySelectorAll('[data-theme-mini]').forEach(b=> b.classList.toggle('active', b.getAttribute('data-theme-mini') === t));
   const hud = document.getElementById('hudTheme');
   if(hud) hud.textContent = THEMES[t].label;
 }
 function openThemeModal(){ document.getElementById('themeOverlay').classList.add('open'); }
 function closeThemeModal(){ document.getElementById('themeOverlay').classList.remove('open'); }
-document.getElementById('themeOverlay').addEventListener('click', function(e){
-  if(e.target === this) closeThemeModal();
-});
+function openEventModal(){ document.getElementById('eventOverlay').classList.add('open'); }
+function closeEventModal(){ document.getElementById('eventOverlay').classList.remove('open'); }
+document.getElementById('themeOverlay').addEventListener('click', function(e){ if(e.target === this) closeThemeModal(); });
+document.getElementById('eventOverlay').addEventListener('click', function(e){ if(e.target === this) closeEventModal(); });
 
-/* =========================================
-   AUTH
-   ========================================= */
 document.querySelectorAll('.auth-tab').forEach(btn=>{
   btn.addEventListener('click', ()=>{
     authMode = btn.dataset.mode;
@@ -772,42 +983,31 @@ document.querySelectorAll('.auth-tab').forEach(btn=>{
     hideAuthError();
   });
 });
-function showAuthError(msg){
-  const el = document.getElementById('authError');
-  el.textContent = msg; el.style.display = 'block';
-}
-function hideAuthError(){
-  const el = document.getElementById('authError');
-  el.style.display = 'none'; el.textContent = '';
-}
+function showAuthError(msg){ const el = document.getElementById('authError'); el.textContent = msg; el.style.display = 'block'; }
+function hideAuthError(){ const el = document.getElementById('authError'); el.style.display = 'none'; el.textContent = ''; }
 
 document.getElementById('authSubmit').addEventListener('click', async ()=>{
   hideAuthError();
   const name = document.getElementById('authName').value.trim();
   const pass = document.getElementById('authPass').value;
   const pass2 = document.getElementById('authPass2').value;
-
   if(name.length < 3) return showAuthError('الاسم يجب أن يكون 3 أحرف على الأقل.');
   if(pass.length < 4) return showAuthError('كلمة المرور يجب أن تكون 4 أحرف على الأقل.');
-
   const key = name.toLowerCase();
 
   if(authMode === 'register'){
     if(pass !== pass2) return showAuthError('كلمتا المرور غير متطابقتين.');
-    if(accounts[key]) return showAuthError('هذا الاسم مستخدم بالفعل. سجّل الدخول أو اختر اسماً آخر.');
-
-    const hash = await hashPass(pass);
-    accounts[key] = { name, hash, createdAt: Date.now() };
+    if(accounts[key]) return showAuthError('هذا الاسم مستخدم بالفعل.');
+    accounts[key] = { name, hash: await hashPass(pass), createdAt: Date.now() };
     save(K_ACC, accounts);
     loginSuccess(key);
     toast('تم إنشاء الحساب بنجاح');
   } else {
     const acc = accounts[key];
-    if(!acc) return showAuthError('لا يوجد حساب بهذا الاسم. أنشئ حساباً أولاً.');
-    const hash = await hashPass(pass);
-    if(hash !== acc.hash) return showAuthError('كلمة المرور غير صحيحة.');
+    if(!acc) return showAuthError('لا يوجد حساب بهذا الاسم.');
+    if((await hashPass(pass)) !== acc.hash) return showAuthError('كلمة المرور غير صحيحة.');
     loginSuccess(key);
-    toast('مرحباً بك مجدداً');
+    toast('مرحباً بك مجدداً ' + acc.name);
   }
 });
 
@@ -817,19 +1017,16 @@ function loginSuccess(key){
   save(K_SES, session);
   enterApp();
 }
-
 function enterApp(){
   const acc = accounts[currentUserKey];
   document.getElementById('authScreen').classList.add('hidden');
   document.getElementById('appShell').classList.remove('hidden');
   document.body.classList.add('in-app');
   document.getElementById('profileName').textContent = acc.name;
-  document.getElementById('profileMeta').textContent = 'عضو في TEAM BRAZIL OFC';
   renderSlotGrid();
   renderAll();
   switchView('home');
 }
-
 function showAuth(){
   document.getElementById('appShell').classList.add('hidden');
   document.getElementById('authScreen').classList.remove('hidden');
@@ -838,7 +1035,6 @@ function showAuth(){
   document.getElementById('authPass2').value = '';
   hideAuthError();
 }
-
 function logout(){
   session = null; currentUserKey = null;
   save(K_SES, null);
@@ -847,9 +1043,35 @@ function logout(){
   toast('تم تسجيل الخروج');
 }
 
-/* =========================================
-   RENDER: STORE
-   ========================================= */
+function cardHTML(app){
+  const fav = isFav(app.id);
+  return `
+    <div class="app-card" onclick="openDetail('${app.id}')">
+      <i class="fa-${fav?'solid':'regular'} fa-heart fav-dot ${fav?'active':''}" onclick="toggleFav('${app.id}', event)"></i>
+      <div class="app-icon">${iconHTML(app)}</div>
+      <div class="app-name">${esc(app.name)}</div>
+      <div class="app-meta">${esc(app.meta || CAT_LABEL[app.cat] || '')}</div>
+    </div>`;
+}
+function rowHTML(app){
+  const fav = isFav(app.id);
+  const dl = getDownloads(app.id);
+  return `
+    <div class="app-row" onclick="openDetail('${app.id}')">
+      <div class="app-icon">${iconHTML(app)}</div>
+      <div class="app-row-info">
+        <h4>${esc(app.name)}</h4>
+        <p><span>${esc(app.meta || CAT_LABEL[app.cat] || '')}</span> • <span><i class="fa-solid fa-download" style="font-size:9px"></i> ${dl}</span></p>
+      </div>
+      <div class="app-row-actions">
+        <button class="row-fav-btn ${fav?'active':''}" onclick="toggleFav('${app.id}', event)" aria-label="مفضلة">
+          <i class="fa-${fav?'solid':'regular'} fa-heart"></i>
+        </button>
+        <button class="app-row-btn" onclick="event.stopPropagation(); installApp('${app.id}')">تحميل</button>
+      </div>
+    </div>`;
+}
+
 function renderHome(){
   const featured = apps.slice(0, 8);
   const games = apps.filter(a=>a.cat==='games').slice(0, 8);
@@ -857,40 +1079,17 @@ function renderHome(){
 
   document.getElementById('featuredArea').innerHTML = featured.length
     ? `<div class="hscroll">${featured.map(cardHTML).join('')}</div>`
-    : emptyState('لا يوجد محتوى بعد','سيتم إضافة التطبيقات والأدوات إلى هذا الرف قريباً.');
-
+    : emptyState('لا يوجد محتوى بعد','سيتم إضافة التطبيقات والأدوات قريباً.');
   document.getElementById('gamesArea').innerHTML = games.length
     ? `<div class="hscroll">${games.map(cardHTML).join('')}</div>`
     : emptyState('رف الألعاب فارغ','انتظر إطلاق أول الألعاب داخل المتجر.');
-
   document.getElementById('newArea').innerHTML = latest.length
     ? latest.map(rowHTML).join('')
-    : emptyState('لا توجد إضافات جديدة','أحدث ما ينضم إلى المتجر سيظهر هنا أولاً بأول.');
+    : emptyState('لا توجد إضافات جديدة','أحدث ما ينضم إلى المتجر سيظهر هنا.');
 
-  const cats = new Set(apps.map(a=>a.cat)).size;
   document.getElementById('heroApps').textContent = apps.length;
-  document.getElementById('heroCats').textContent = cats;
+  document.getElementById('heroCats').textContent = new Set(apps.map(a=>a.cat)).size;
   document.getElementById('hudItems').textContent = apps.length;
-}
-
-function cardHTML(app){
-  return `
-    <div class="app-card" onclick="openDetail('${app.id}')">
-      <div class="app-icon">${iconHTML(app)}</div>
-      <div class="app-name">${esc(app.name)}</div>
-      <div class="app-meta">${esc(app.meta || CAT_LABEL[app.cat] || '')}</div>
-    </div>`;
-}
-function rowHTML(app){
-  return `
-    <div class="app-row" onclick="openDetail('${app.id}')">
-      <div class="app-icon">${iconHTML(app)}</div>
-      <div class="app-row-info">
-        <h4>${esc(app.name)}</h4>
-        <p>${esc(app.meta || CAT_LABEL[app.cat] || '')}</p>
-      </div>
-      <button class="app-row-btn" onclick="event.stopPropagation(); installApp('${app.id}')">تحميل</button>
-    </div>`;
 }
 
 function renderGames(){
@@ -900,7 +1099,7 @@ function renderGames(){
     : emptyState('لا ألعاب حالياً','قسم الألعاب جاهز لاستقبال الإصدارات القادمة.');
 }
 function renderApps(){
-  const list = apps.filter(a=>a.cat!=='games');
+  const list = sortList(apps.filter(a=>a.cat!=='games'));
   document.getElementById('appsListArea').innerHTML = list.length
     ? list.map(rowHTML).join('')
     : emptyState('لا تطبيقات حالياً','قسم التطبيقات جاهز لاستقبال الإضافات.');
@@ -914,10 +1113,17 @@ function renderSearch(){
     (a.desc||'').toLowerCase().includes(q) ||
     (CAT_LABEL[a.cat]||'').includes(q)
   );
+  list = sortList(list);
   document.getElementById('searchCount').textContent = list.length;
   document.getElementById('searchResultsArea').innerHTML = list.length
     ? list.map(rowHTML).join('')
     : emptyState('لا نتائج','جرّب كلمة مختلفة أو تصنيفاً آخر.');
+}
+function clearSearch(){
+  currentSearch = '';
+  document.getElementById('searchInput').value = '';
+  document.getElementById('searchClear').classList.remove('show');
+  renderSearch();
 }
 
 function renderSlotGrid(){
@@ -929,42 +1135,41 @@ function renderSlotGrid(){
   for(let i=0;i<6;i++){
     const app = list[i];
     if(app){
-      html += `
-        <div class="slot slot-filled" onclick="openDetail('${app.id}')">
-          <div class="slot-ico">${iconHTML(app)}</div>
-          <div class="slot-num">SLOT 0${i+1}</div>
-          <div class="slot-txt">${esc(app.name)}</div>
-          <div class="slot-sub">${CAT_LABEL[app.cat]||''}</div>
-        </div>`;
+      html += `<div class="slot slot-filled" onclick="openDetail('${app.id}')">
+        <div class="slot-ico">${iconHTML(app)}</div>
+        <div class="slot-num">SLOT 0${i+1}</div>
+        <div class="slot-txt">${esc(app.name)}</div>
+        <div class="slot-sub">${CAT_LABEL[app.cat]||''}</div>
+      </div>`;
     } else {
-      html += `
-        <div class="slot">
-          <div class="slot-ico"><i class="fa-solid ${icons[i%icons.length]}"></i></div>
-          <div class="slot-num">SLOT 0${i+1}</div>
-          <div class="slot-txt">إضافة قادمة</div>
-          <div class="slot-sub">قريباً</div>
-        </div>`;
+      html += `<div class="slot">
+        <div class="slot-ico"><i class="fa-solid ${icons[i%icons.length]}"></i></div>
+        <div class="slot-num">SLOT 0${i+1}</div>
+        <div class="slot-txt">إضافة قادمة</div>
+        <div class="slot-sub">قريباً</div>
+      </div>`;
     }
   }
   grid.innerHTML = html;
 }
-
 function renderAdditions(){
   renderSlotGrid();
   const empty = document.getElementById('additionsEmpty');
   if(empty) empty.style.display = apps.length ? 'none' : 'block';
-
   const latest = apps.slice().reverse().slice(0, 10);
   document.getElementById('additionsList').innerHTML = latest.length
     ? latest.map(rowHTML).join('')
     : emptyState('لا عناصر بعد','عند إطلاق الدفعة الأولى ستظهر هنا فوراً.');
 }
-
 function renderProfileStats(){
   document.getElementById('statApps').textContent = apps.length;
+  document.getElementById('statFavs').textContent = favorites.length;
   document.getElementById('statCats').textContent = new Set(apps.map(a=>a.cat)).size;
+  const favApps = apps.filter(a => isFav(a.id));
+  document.getElementById('profileFavList').innerHTML = favApps.length
+    ? favApps.map(rowHTML).join('')
+    : `<div style="font-size:11px;color:var(--muted);text-align:center;padding:12px;border:1px dashed var(--line);border-radius:12px">لا توجد عناصر في المفضلة بعد. اضغط على ❤️ لحفظ أي ملف.</div>`;
 }
-
 function renderAll(){
   renderHome();
   renderAdditions();
@@ -975,45 +1180,54 @@ function renderAll(){
   updateThemeUI();
 }
 
-/* =========================================
-   VIEWS
-   ========================================= */
 function switchView(view){
   document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
   const t = document.getElementById('view-'+view);
   if(t) t.classList.add('active');
   document.querySelectorAll('.nav-item').forEach(n=>n.classList.toggle('active', n.dataset.view === view));
-
   if(view==='home') renderHome();
   if(view==='additions') renderAdditions();
   if(view==='games') renderGames();
   if(view==='apps') renderApps();
   if(view==='search') renderSearch();
   if(view==='profile') renderProfileStats();
-
   window.scrollTo({top:0, behavior:'smooth'});
 }
-
 function filterByCategory(cat){
   activeCategory = cat;
   document.querySelectorAll('#categoryChips .chip').forEach(c=>c.classList.toggle('active', c.dataset.cat === cat));
-  renderHome();
-  if(document.getElementById('view-search').classList.contains('active')) renderSearch();
+  switchView('search');
+  renderSearch();
 }
-
 function focusSearch(){
   switchView('search');
   document.getElementById('searchInput').focus();
 }
 
-/* =========================================
-   DETAIL (video + warning)
-   ========================================= */
+function shareApp(id){
+  const app = apps.find(a=>a.id===id);
+  if(!app) return;
+  const text = `🔥 ${app.name}\n📥 التحميل من TEAM BRAZIL OFC:\n${app.url}`;
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    toast('تم نسخ رابط المشاركة ✅');
+  } catch(e) {
+    toast('الرابط جاهز للنسخ يدوياً');
+  }
+  document.body.removeChild(ta);
+}
+
 function openDetail(id){
   const app = apps.find(a=>a.id===id);
   if(!app) return;
   const hasUrl = Boolean(app.url);
   const embed = ytEmbed(app.video);
+  const fav = isFav(app.id);
+  const dl = getDownloads(app.id);
 
   document.getElementById('detailContent').innerHTML = `
     <div class="detail-top">
@@ -1024,13 +1238,21 @@ function openDetail(id){
       </div>
     </div>
     <div class="detail-stats">
-      <div class="stat"><b>★ 4.8</b><span>التقييم</span></div>
+      <div class="stat"><b>${dl}</b><span>تحميلاتك</span></div>
       <div class="stat"><b>${app.meta ? esc(app.meta.split('•')[0].trim()) : '—'}</b><span>الإصدار</span></div>
       <div class="stat"><b>${CAT_LABEL[app.cat] || '—'}</b><span>التصنيف</span></div>
     </div>
     ${embed ? `<div class="detail-video"><iframe src="${embed}" title="شرح" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>` : ''}
     ${app.warning ? `<div class="detail-warning"><i class="fa-solid fa-triangle-exclamation"></i><span>${esc(app.warning)}</span></div>` : ''}
-    <div class="detail-desc">${esc(app.desc || 'لا يوجد وصف متاح لهذا التطبيق.')}</div>
+    <div class="detail-desc">${esc(app.desc || 'لا يوجد وصف متاح.')}</div>
+    <div class="detail-actions">
+      <button class="btn-sub ${fav?'fav-active':''}" onclick="toggleFav('${app.id}', event)">
+        <i class="fa-${fav?'solid':'regular'} fa-heart"></i> ${fav ? 'في المفضلة' : 'أضف للمفضلة'}
+      </button>
+      <button class="btn-sub" onclick="shareApp('${app.id}')">
+        <i class="fa-solid fa-share-nodes"></i> مشاركة
+      </button>
+    </div>
     <button class="btn-install" onclick="installApp('${app.id}')" ${hasUrl ? '' : 'disabled'}>
       <i class="fa-solid fa-download"></i> ${hasUrl ? 'تحميل الآن' : 'الرابط غير متاح حالياً'}
     </button>
@@ -1042,26 +1264,85 @@ function closeDetail(){ document.getElementById('detailOverlay').classList.remov
 function installApp(id){
   const app = apps.find(a=>a.id===id);
   if(!app) return;
-  if(app.url){ window.open(app.url, '_blank'); toast('جاري فتح رابط التحميل...'); }
-  else { toast('لا يوجد رابط تحميل لهذا التطبيق'); }
+  if(app.url){
+    openFollowModal(id);
+  } else {
+    toast('لا يوجد رابط تحميل لهذا التطبيق');
+  }
 }
 
 /* =========================================
-   SEARCH INPUT
+   FOLLOW GATE LOGIC
    ========================================= */
-document.getElementById('searchInput').addEventListener('input', function(){
-  currentSearch = this.value;
-  if(!document.getElementById('view-search').classList.contains('active')) switchView('search');
-  else renderSearch();
-});
+let pendingDownloadId = null;
+let followState = { brazil: false, lorex: false };
 
+function openFollowModal(id){
+  pendingDownloadId = id;
+  followState = { brazil: false, lorex: false };
+  updateFollowUI();
+  document.getElementById('followOverlay').classList.add('open');
+}
+
+function closeFollowModal(){
+  document.getElementById('followOverlay').classList.remove('open');
+  pendingDownloadId = null;
+}
+
+function markFollowed(which, url){
+  window.open(url, '_blank');
+  followState[which] = true;
+  updateFollowUI();
+  toast(which === 'brazil' ? 'تم تسجيل متابعة TEAM BRAZIL OFC ✅' : 'تم تسجيل متابعة 亗 LOREX XIT 亗 ✅');
+}
+
+function updateFollowUI(){
+  const icoB = document.getElementById('icoFollowBrazil');
+  const icoL = document.getElementById('icoFollowLorex');
+  const btnB = document.getElementById('btnFollowBrazil');
+  const btnL = document.getElementById('btnFollowLorex');
+  const unlockBtn = document.getElementById('btnUnlockDownload');
+
+  if(icoB && btnB){
+    icoB.className = followState.brazil ? 'fa-solid fa-circle-check' : 'fa-solid fa-arrow-up-right-from-square';
+    icoB.style.color = followState.brazil ? '#16c60c' : 'var(--yellow)';
+    btnB.style.borderColor = followState.brazil ? '#16c60c' : 'var(--line)';
+  }
+  if(icoL && btnL){
+    icoL.className = followState.lorex ? 'fa-solid fa-circle-check' : 'fa-solid fa-arrow-up-right-from-square';
+    icoL.style.color = followState.lorex ? '#16c60c' : '#9bd4ff';
+    btnL.style.borderColor = followState.lorex ? '#16c60c' : 'rgba(43,108,255,.45)';
+  }
+  if(unlockBtn){
+    const ready = followState.brazil && followState.lorex;
+    unlockBtn.disabled = !ready;
+    unlockBtn.innerHTML = ready
+      ? '<i class="fa-solid fa-download"></i> متابعة إلى التحميل الآن'
+      : '<i class="fa-solid fa-lock"></i> تابع القناتين لفتح التحميل';
+  }
+}
+
+function proceedDownload(){
+  if(!pendingDownloadId) return;
+  const app = apps.find(a=>a.id===pendingDownloadId);
+  if(!app || !app.url) return;
+
+  incDownloads(app.id);
+  closeFollowModal();
+  toast('جاري فتح رابط التحميل...');
+  setTimeout(()=>{ window.open(app.url, '_blank'); }, 300);
+  renderAll();
+  const detailOverlay = document.getElementById('detailOverlay');
+  if(detailOverlay.classList.contains('open')) openDetail(app.id);
+}
+
+document.getElementById('followOverlay').addEventListener('click', function(e){
+  if(e.target === this) closeFollowModal();
+});
 document.querySelectorAll('#categoryChips .chip').forEach(chip=>{
   chip.addEventListener('click', ()=>filterByCategory(chip.dataset.cat));
 });
 
-/* =========================================
-   HUD LIVE
-   ========================================= */
 function tickHud(){
   const clock = document.getElementById('hudClock');
   if(clock) clock.textContent = new Date().toLocaleTimeString('en-GB', {hour12:false});
@@ -1070,9 +1351,6 @@ function tickHud(){
 }
 setInterval(tickHud, 1000);
 
-/* =========================================
-   CLICK RIPPLE
-   ========================================= */
 document.addEventListener('pointerdown', (e)=>{
   const r = document.createElement('span');
   r.className = 'ripple';
@@ -1082,14 +1360,10 @@ document.addEventListener('pointerdown', (e)=>{
   setTimeout(()=>r.remove(), 750);
 });
 
-/* =========================================
-   LIVE BACKGROUND CANVAS
-   ========================================= */
+/* CANVAS BG */
 const canvas = document.getElementById('bgCanvas');
 const ctx = canvas.getContext('2d');
-let W = 0, H = 0, DPR = 1;
-let particles = [];
-let glyphs = [];
+let W = 0, H = 0, DPR = 1, particles = [], glyphs = [];
 let pointer = { x: -9999, y: -9999, active: false };
 let colors = { primary: [255,212,0], secondary: [22,198,12] };
 
@@ -1098,8 +1372,7 @@ function hexToRgb(hex){
   if(hex.length === 3) hex = hex.split('').map(c=>c+c).join('');
   if(hex.length < 6) return [255,212,0];
   const n = parseInt(hex.slice(0,6), 16);
-  if(isNaN(n)) return [255,212,0];
-  return [(n>>16)&255, (n>>8)&255, n&255];
+  return isNaN(n) ? [255,212,0] : [(n>>16)&255, (n>>8)&255, n&255];
 }
 function refreshCanvasColors(){
   const cs = getComputedStyle(document.body);
@@ -1111,95 +1384,50 @@ function rgba(c, a){ return `rgba(${c[0]},${c[1]},${c[2]},${a})`; }
 function resizeCanvas(){
   DPR = Math.min(window.devicePixelRatio || 1, 1.5);
   W = window.innerWidth; H = window.innerHeight;
-  canvas.width = Math.floor(W * DPR);
-  canvas.height = Math.floor(H * DPR);
-  canvas.style.width = W + 'px';
-  canvas.style.height = H + 'px';
+  canvas.width = Math.floor(W * DPR); canvas.height = Math.floor(H * DPR);
+  canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  initEntities();
-}
-
-function initEntities(){
   const area = W * H;
   const pCount = Math.min(85, Math.max(28, Math.floor(area / 15000)));
-  particles = Array.from({length:pCount}, (_,i)=>({
-    x: Math.random()*W, y: Math.random()*H,
-    vx: (Math.random()-0.5)*0.45, vy: (Math.random()-0.5)*0.45,
-    r: Math.random()*1.8 + 0.8,
-    c: i % 3 === 0 ? 'secondary' : 'primary'
-  }));
+  particles = Array.from({length:pCount}, (_,i)=>({ x: Math.random()*W, y: Math.random()*H, vx: (Math.random()-0.5)*0.45, vy: (Math.random()-0.5)*0.45, r: Math.random()*1.8 + 0.8, c: i % 3 === 0 ? 'secondary' : 'primary' }));
   const gCount = Math.min(30, Math.max(12, Math.floor(area / 38000)));
   const chars = '01<>/{}[]$#@*+ABCDEF';
-  glyphs = Array.from({length:gCount}, ()=> ({
-    x: Math.random()*W, y: Math.random()*H,
-    speed: Math.random()*0.6 + 0.25,
-    size: Math.random()*6 + 11,
-    ch: chars[Math.floor(Math.random()*chars.length)],
-    alpha: Math.random()*0.25 + 0.08,
-    c: Math.random() > 0.5 ? 'primary' : 'secondary'
-  }));
+  glyphs = Array.from({length:gCount}, ()=> ({ x: Math.random()*W, y: Math.random()*H, speed: Math.random()*0.6 + 0.25, size: Math.random()*6 + 11, ch: chars[Math.floor(Math.random()*chars.length)], alpha: Math.random()*0.25 + 0.08, c: Math.random() > 0.5 ? 'primary' : 'secondary' }));
 }
 
 function animateBg(){
   if(document.hidden){ requestAnimationFrame(animateBg); return; }
   ctx.clearRect(0,0,W,H);
-
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for(const g of glyphs){
-    g.y += g.speed;
-    if(g.y > H + 20){ g.y = -20; g.x = Math.random()*W; }
+    g.y += g.speed; if(g.y > H + 20){ g.y = -20; g.x = Math.random()*W; }
     if(Math.random() > 0.992) g.ch = '01<>/{}[]$#@*+ABCDEF'[Math.floor(Math.random()*18)];
     ctx.font = `600 ${g.size}px 'Orbitron', monospace`;
-    ctx.fillStyle = rgba(colors[g.c], g.alpha);
-    ctx.fillText(g.ch, g.x, g.y);
+    ctx.fillStyle = rgba(colors[g.c], g.alpha); ctx.fillText(g.ch, g.x, g.y);
   }
-
   for(let i=0;i<particles.length;i++){
     const p = particles[i];
     p.x += p.vx; p.y += p.vy;
     if(p.x < -20) p.x = W+20; if(p.x > W+20) p.x = -20;
     if(p.y < -20) p.y = H+20; if(p.y > H+20) p.y = -20;
     if(pointer.active){
-      const dx = p.x - pointer.x, dy = p.y - pointer.y;
-      const d = Math.hypot(dx, dy);
-      if(d < 150 && d > 0.1){
-        const f = (150 - d) / 150 * 0.6;
-        p.x += (dx / d) * f; p.y += (dy / d) * f;
-      }
+      const dx = p.x - pointer.x, dy = p.y - pointer.y, d = Math.hypot(dx, dy);
+      if(d < 150 && d > 0.1){ const f = (150 - d) / 150 * 0.6; p.x += (dx / d) * f; p.y += (dy / d) * f; }
     }
   }
-
   for(let i=0;i<particles.length;i++){
     const a = particles[i];
     for(let j=i+1;j<particles.length;j++){
-      const b = particles[j];
-      const dx = a.x-b.x, dy = a.y-b.y;
-      const d2 = dx*dx + dy*dy;
+      const b = particles[j], dx = a.x-b.x, dy = a.y-b.y, d2 = dx*dx + dy*dy;
       if(d2 < 120*120){
-        const d = Math.sqrt(d2);
-        const alpha = (1 - d/120) * 0.22;
-        ctx.strokeStyle = rgba(colors.primary, alpha);
-        ctx.lineWidth = 0.8;
-        ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
-      }
-    }
-    if(pointer.active){
-      const dx = a.x-pointer.x, dy = a.y-pointer.y;
-      const d = Math.hypot(dx,dy);
-      if(d < 160){
-        ctx.strokeStyle = rgba(colors.secondary, (1-d/160)*0.35);
-        ctx.lineWidth = 1;
-        ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(pointer.x,pointer.y); ctx.stroke();
+        ctx.strokeStyle = rgba(colors.primary, (1 - Math.sqrt(d2)/120) * 0.22);
+        ctx.lineWidth = 0.8; ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
       }
     }
     const col = colors[a.c];
-    ctx.beginPath();
-    ctx.arc(a.x, a.y, a.r, 0, Math.PI*2);
-    ctx.fillStyle = rgba(col, 0.85);
-    ctx.shadowBlur = 12;
-    ctx.shadowColor = rgba(col, 0.9);
-    ctx.fill();
-    ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.arc(a.x, a.y, a.r, 0, Math.PI*2);
+    ctx.fillStyle = rgba(col, 0.85); ctx.shadowBlur = 12; ctx.shadowColor = rgba(col, 0.9);
+    ctx.fill(); ctx.shadowBlur = 0;
   }
   requestAnimationFrame(animateBg);
 }
@@ -1211,22 +1439,16 @@ window.addEventListener('touchstart', e=>{ if(e.touches[0]){ pointer.x = e.touch
 window.addEventListener('touchmove', e=>{ if(e.touches[0]){ pointer.x = e.touches[0].clientX; pointer.y = e.touches[0].clientY; pointer.active = true; } }, {passive:true});
 window.addEventListener('touchend', ()=>{ pointer.active = false; });
 
-/* =========================================
-   BOOT
-   ========================================= */
-(function boot(){
-  // seed if store empty OR if only old VALI entry exists
-  const hasFadly = apps.some(a => String(a.id||'').indexOf('fadly') !== -1);
-  if(apps.length === 0 || !hasFadly){
-    // merge: keep existing user-added ids that aren't in seed
-    const seedIds = new Set(SEED_APPS.map(a=>a.id));
-    const extras = apps.filter(a => !seedIds.has(a.id) && String(a.id||'').indexOf('app_vali') !== 0);
-    apps = SEED_APPS.slice().concat(extras);
-    save(K_APPS, apps);
-  }
+window.onload = function(){
+  const existingIds = new Set(apps.map(a => a.id));
+  let changed = false;
+  SEED_APPS.forEach(seed => {
+    if(!existingIds.has(seed.id)){ apps.push(seed); changed = true; }
+  });
+  apps.sort((a,b)=> (a.createdAt||0) - (b.createdAt||0));
+  if(changed || apps.length) save(K_APPS, apps);
 
   setTheme(currentTheme(), true);
-
   resizeCanvas();
   refreshCanvasColors();
   animateBg();
@@ -1238,9 +1460,8 @@ window.addEventListener('touchend', ()=>{ pointer.active = false; });
     session = null;
     showAuth();
   }
-
   tickHud();
-})();
+};
 </script>
 </body>
 </html>
