@@ -295,17 +295,26 @@
   .comments-box{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
   .comments-box h4{font-size:13px;font-weight:900;margin-bottom:10px;display:flex;align-items:center;gap:6px;color:var(--yellow)}
   .comment-form{display:flex;gap:8px;margin-bottom:12px}
-  .comment-form input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0b0b0b;color:#fff;font-size:12px;outline:none}
-  .comment-send{padding:10px 14px;border-radius:10px;border:none;background:var(--yellow);color:#141000;font-weight:900;font-size:12px;cursor:pointer}
-  .comment-item{background:#0b0b0b;border:1px solid var(--line);border-radius:11px;padding:9px 11px;margin-bottom:8px}
-  .comment-item b{font-size:11px;color:var(--green);display:block;margin-bottom:3px}
-  .comment-item p{font-size:11.5px;color:#ddd;line-height:1.5}
+  .comment-item{background:#0b0b0b;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+  .comment-item b{display:block;font-size:11.5px;color:var(--yellow);margin-bottom:4px}
+  .comment-item p{font-size:12px;color:#d6dfd6;line-height:1.6}
 
-  .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.84);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:16px}
-  .modal-overlay.open{display:flex}
-  .modal{width:100%;max-width:420px;max-height:90vh;overflow-y:auto;background:linear-gradient(180deg,#0e0e0e,#070707);border:1px solid var(--line);border-radius:20px;padding:22px 18px;box-shadow:0 0 60px -20px var(--glow-a)}
-  .modal h3{font-family:'Orbitron',sans-serif;font-size:13px;color:var(--yellow);margin-bottom:4px;display:flex;align-items:center;gap:8px}
-  .modal .modal-sub{font-size:11px;color:var(--muted);margin-bottom:16px}
+  .modal-overlay{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;visibility:hidden;pointer-events:none;transition:.25s ease}
+  .modal-overlay.open{opacity:1;visibility:visible;pointer-events:auto}
+  .modal{width:100%;max-width:420px;max-height:86vh;overflow-y:auto;background:linear-gradient(160deg,#111,#070707);border:1px solid var(--line);border-radius:20px;padding:20px 18px;box-shadow:0 20px 60px rgba(0,0,0,.9);transform:translateY(14px) scale(.97);transition:.25s ease}
+  .modal-overlay.open .modal{transform:translateY(0) scale(1)}
+  .modal h3{font-size:16px;font-weight:900;margin-bottom:6px;display:flex;align-items:center;gap:8px;color:var(--yellow)}
+  .modal-sub{font-size:11px;color:var(--muted);margin-bottom:16px}
+  .gate-progress-wrap{margin-bottom:14px}
+  .gate-progress-head{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;font-weight:800;margin-bottom:6px;color:var(--yellow)}
+  .gate-progress-bar{width:100%;height:7px;border-radius:999px;background:#161616;border:1px solid var(--line);overflow:hidden}
+  .gate-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--yellow),var(--green));transition:width .3s ease}
+  .gate-task{padding:12px;border-radius:12px;border:1px solid var(--line);background:#0c0c0c;color:#fff;text-decoration:none;font-weight:800;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:10px;transition:.25s}
+  .gate-task.done{border-color:var(--green);background:rgba(22,198,12,.10);box-shadow:0 0 18px -6px var(--glow-b)}
+  .gate-task-status{padding:3px 9px;border-radius:999px;font-size:10px;font-weight:900;border:1px solid rgba(255,59,78,.45);color:var(--red);background:rgba(255,59,78,.10);white-space:nowrap}
+  .gate-task.done .gate-task-status{border-color:var(--line-g);color:var(--green);background:rgba(22,198,12,.16)}
+  .btn-main:disabled{opacity:.45;cursor:not-allowed;filter:grayscale(.4);box-shadow:none}
+  .btn-main:disabled::after{display:none}
   .theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
   .theme-card{border-radius:14px;border:1px solid var(--line);background:#0b0b0b;padding:12px;cursor:pointer;display:flex;align-items:center;gap:10px;text-align:start;transition:.2s;color:var(--white)}
   .theme-card.active{border-color:var(--yellow);box-shadow:0 0 20px -4px var(--glow-a)}
@@ -637,17 +646,28 @@
 <!-- FOLLOW GATE MODAL -->
 <div class="modal-overlay" id="gateOverlay" onclick="if(event.target===this) closeGate()">
   <div class="modal">
-    <h3><i class="fa-brands fa-whatsapp"></i> متابعة القنوات أولاً</h3>
-    <p class="modal-sub">لإتمام التحميل يجب متابعة قناتي الواتساب الرسميتين:</p>
+    <h3><i class="fa-brands fa-whatsapp"></i> مهام فتح التحميل</h3>
+    <p class="modal-sub">لفتح رابط التحميل يجب إتمام المهمتين التاليتين بمتابعة القناتين:</p>
+    <div class="gate-progress-wrap">
+      <div class="gate-progress-head">
+        <span>تقدم المهام</span>
+        <span id="gateProgressText">0 / 2 مهام مكتملة</span>
+      </div>
+      <div class="gate-progress-bar">
+        <div class="gate-progress-fill" id="gateProgressFill"></div>
+      </div>
+    </div>
     <div style="display:grid;gap:10px;margin-bottom:14px">
-      <a href="https://whatsapp.com/channel/0029VbBnLG6DTkK1U1sZIt3p" target="_blank" rel="noopener" style="padding:12px;border-radius:12px;border:1px solid var(--line);background:#0c0c0c;color:#fff;text-decoration:none;font-weight:800;font-size:12.5px;display:flex;justify-content:space-between;align-items:center">
-        <span><i class="fa-brands fa-whatsapp" style="color:var(--green)"></i> قناة TEAM BRAZIL OFC</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+      <a href="https://whatsapp.com/channel/0029VbBnLG6DTkK1U1sZIt3p" target="_blank" rel="noopener" class="gate-task" id="gateTask1" onclick="completeGateTask(1)">
+        <span><i class="fa-brands fa-whatsapp" style="color:var(--green)"></i> المهمة 1: متابعة قناة TEAM BRAZIL OFC</span>
+        <span class="gate-task-status" id="gateTask1Status">غير مكتملة</span>
       </a>
-      <a href="https://whatsapp.com/channel/0029Vb9WVbdKLaHwNMZFJo2x" target="_blank" rel="noopener" style="padding:12px;border-radius:12px;border:1px solid var(--line);background:#0c0c0c;color:#fff;text-decoration:none;font-weight:800;font-size:12.5px;display:flex;justify-content:space-between;align-items:center">
-        <span><i class="fa-brands fa-whatsapp" style="color:var(--yellow)"></i> قناة 亗 LOREX XIT 亗</span><i class="fa-solid fa-arrow-up-right-from-square"></i>
+      <a href="https://whatsapp.com/channel/0029Vb9WVbdKLaHwNMZFJo2x" target="_blank" rel="noopener" class="gate-task" id="gateTask2" onclick="completeGateTask(2)">
+        <span><i class="fa-brands fa-whatsapp" style="color:var(--yellow)"></i> المهمة 2: متابعة قناة 亗 LOREX XIT 亗</span>
+        <span class="gate-task-status" id="gateTask2Status">غير مكتملة</span>
       </a>
     </div>
-    <button type="button" class="btn-main" onclick="proceedDownload()">تمت المتابعة — فتح التحميل</button>
+    <button type="button" class="btn-main" id="gateProceedBtn" onclick="proceedDownload()" disabled><i class="fa-solid fa-lock"></i> أكمل المهمتين لفتح التحميل</button>
     <button type="button" class="btn-cancel" onclick="closeGate()">إلغاء</button>
   </div>
 </div>
@@ -705,6 +725,32 @@ function save(key, value){
 
 const SEED_APPS = [
   {
+    id: 'app_team_brazil_wire',
+    name: 'TEAM BRAZIL WIRE',
+    cat: 'tools',
+    icon: '',
+    meta: 'LIVE • WIRE',
+    url: 'https://team-brazil-wire.vercel.app/#/home',
+    getCodeUrl: 'https://whatsapp.com/channel/0029VbBnLG6DTkK1U1sZIt3p',
+    video: '',
+    warning: '',
+    desc: '⚡ TEAM BRAZIL WIRE\n\n🌐 منصة TEAM BRAZIL الرسمية.\n🔑 للحصول على الكود (Get Code) اضغط على زر "جيت كود" بالأسفل للانضمام إلى قناة الواتساب.',
+    createdAt: 1700000000016
+  },
+  {
+    id: 'app_ff_2018_mod_menu',
+    name: 'فري فاير 2018 — مود مينيوم',
+    cat: 'games',
+    icon: '',
+    meta: 'MOD MENU • 2018',
+    url: '',
+    maintenance: true,
+    video: '',
+    warning: '',
+    desc: '🎮 فري فاير 2018 — مود مينيوم\n\n🛠️ المود حالياً قيد الصيانة والتحديث لتحسين الاستقرار والحماية.\nسيتم فتح رابط التحميل فور الانتهاء من الصيانة.',
+    createdAt: 1700000000012
+  },
+  {
     id: 'app_ff_2019_mod_menu',
     name: 'Free Fire 2019 Mod Menu',
     cat: 'games',
@@ -716,6 +762,45 @@ const SEED_APPS = [
     warning: '',
     desc: '🎮 Free Fire 2019 Mod Menu\n\n🛠️ المود حالياً تحت الصيانة والتحديث لتحسين الاستقرار والحماية.\nسيتم فتح رابط التحميل فور الانتهاء من الصيانة.',
     createdAt: 1700000000011
+  },
+  {
+    id: 'app_ff_2020_mod_menu',
+    name: 'فري فاير 2020 — مود مينيوم',
+    cat: 'games',
+    icon: '',
+    meta: 'MOD MENU • 2020',
+    url: '',
+    maintenance: true,
+    video: '',
+    warning: '',
+    desc: '🎮 فري فاير 2020 — مود مينيوم\n\n🛠️ المود حالياً قيد الصيانة والتحديث لتحسين الاستقرار والحماية.\nسيتم فتح رابط التحميل فور الانتهاء من الصيانة.',
+    createdAt: 1700000000013
+  },
+  {
+    id: 'app_ff_2021_mod_menu',
+    name: 'فري فاير 2021 — مود مينيوم',
+    cat: 'games',
+    icon: '',
+    meta: 'MOD MENU • 2021',
+    url: '',
+    maintenance: true,
+    video: '',
+    warning: '',
+    desc: '🎮 فري فاير 2021 — مود مينيوم\n\n🛠️ المود حالياً قيد الصيانة والتحديث لتحسين الاستقرار والحماية.\nسيتم فتح رابط التحميل فور الانتهاء من الصيانة.',
+    createdAt: 1700000000014
+  },
+  {
+    id: 'app_ff_2022_mod_menu',
+    name: 'فري فاير 2022 — مود مينيوم',
+    cat: 'games',
+    icon: '',
+    meta: 'MOD MENU • 2022',
+    url: '',
+    maintenance: true,
+    video: '',
+    warning: '',
+    desc: '🎮 فري فاير 2022 — مود مينيوم\n\n🛠️ المود حالياً قيد الصيانة والتحديث لتحسين الاستقرار والحماية.\nسيتم فتح رابط التحميل فور الانتهاء من الصيانة.',
+    createdAt: 1700000000015
   },
   {
     id: 'app_lorex_xit_v5',
@@ -866,6 +951,7 @@ let activeCategory = 'all';
 let currentSearch = '';
 let currentSort = 'newest';
 let pendingDownloadId = null;
+let gateTasksDone = { t1: false, t2: false };
 let aiStyle = 'hype';
 
 const THEMES = {
@@ -1362,57 +1448,103 @@ function openDetail(id){
     <div class="detail-top">
       <div class="detail-icon">${iconHTML(app)}</div>
       <div class="detail-info">
-        <h2>${esc(app.name)}</h2>
-        <p>${CAT_LABEL[app.cat] || ''} • ${isMaint ? 'UNDER MAINTENANCE' : 'TEAM BRAZIL'}</p>
+        <h2>${esc(app.name)} ${isMaint ? '<span class="maint-badge">تحت الصيانة</span>' : ''}</h2>
+        <p>${esc(app.meta || CAT_LABEL[app.cat] || '')}</p>
       </div>
     </div>
     <div class="detail-stats">
-      <div class="stat"><b>${dl}</b><span>تنزيل</span></div>
-      <div class="stat"><b>${isMaint ? 'صيانة' : (app.meta ? esc(app.meta.split('•')[0].trim()) : '—')}</b><span>الحالة</span></div>
-      <div class="stat"><b>${CAT_LABEL[app.cat] || '—'}</b><span>التصنيف</span></div>
+      <div class="stat"><b>${dl}</b><span>التنزيلات</span></div>
+      <div class="stat"><b>${esc(CAT_LABEL[app.cat] || 'أداة')}</b><span>القسم</span></div>
+      <div class="stat"><b>${isMaint ? 'صيانة' : 'متاح'}</b><span>الحالة</span></div>
     </div>
-    ${embed ? `<div class="detail-video"><iframe src="${embed}" title="شرح" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>` : ''}
-    ${isMaint ? `<div class="detail-maint"><i class="fa-solid fa-screwdriver-wrench"></i><span>هذا العنصر <b>تحت الصيانة</b> حالياً ولا يتوفر للتحميل مؤقتاً.</span></div>` : ''}
+    ${isMaint ? `<div class="detail-maint"><i class="fa-solid fa-screwdriver-wrench"></i><span>هذا العنصر حالياً قيد الصيانة والتحديث. سيتم فتح التحميل قريباً.</span></div>` : ''}
     ${app.warning ? `<div class="detail-warning"><i class="fa-solid fa-triangle-exclamation"></i><span>${esc(app.warning)}</span></div>` : ''}
-    <div class="detail-desc">${esc(app.desc || 'لا يوجد وصف متاح.')}</div>
+    ${embed ? `<div class="detail-video"><iframe src="${embed}" allowfullscreen loading="lazy"></iframe></div>` : ''}
+    <div class="detail-desc">${esc(app.desc || '')}</div>
     <div class="detail-actions">
       <button type="button" class="btn-sub ${fav?'fav-active':''}" onclick="toggleFav('${app.id}', event)">
-        <i class="fa-${fav?'solid':'regular'} fa-heart"></i> ${fav ? 'في المفضلة' : 'أضف للمفضلة'}
+        <i class="fa-${fav?'solid':'regular'} fa-heart"></i> ${fav ? 'في المفضلة' : 'مفضلة'}
       </button>
       <button type="button" class="btn-sub" onclick="shareApp('${app.id}')">
         <i class="fa-solid fa-share-nodes"></i> مشاركة
       </button>
     </div>
-    <button type="button" class="btn-install" onclick="installApp('${app.id}')" ${hasUrl ? '' : 'disabled'}>
-      <i class="fa-${isMaint ? 'solid fa-wrench' : 'solid fa-download'}"></i> ${isMaint ? 'تحت الصيانة حالياً' : (hasUrl ? 'تحميل الآن' : 'الرابط غير متاح حالياً')}
+    ${app.getCodeUrl ? `<a href="${esc(app.getCodeUrl)}" target="_blank" rel="noopener" class="btn-sub" style="margin-bottom:10px;text-decoration:none;border-color:var(--yellow);color:var(--yellow)"><i class="fa-brands fa-whatsapp"></i> جيت كود (Get Code) — قناة TEAM BRAZIL</a>` : ''}
+    <button type="button" class="btn-install" ${!hasUrl ? 'disabled' : ''} onclick="installApp('${app.id}')">
+      <i class="fa-solid fa-${isMaint ? 'wrench' : 'download'}"></i> ${isMaint ? 'قيد الصيانة حالياً' : 'تحميل الآن'}
     </button>
     <div class="comments-box">
       <h4><i class="fa-solid fa-comments"></i> التعليقات</h4>
       <div class="comment-form">
-        <input id="commentInput" type="text" placeholder="اكتب تعليقك هنا..." onkeydown="if(event.key==='Enter') addComment('${app.id}')">
-        <button type="button" class="comment-send" onclick="addComment('${app.id}')">إرسال</button>
+        <input id="commentInput" type="text" placeholder="اكتب تعليقك..." style="flex:1;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0a0a0a;color:#fff;font-size:12.5px;outline:none" onkeydown="if(event.key==='Enter') addComment('${app.id}')">
+        <button type="button" onclick="addComment('${app.id}')" style="padding:10px 14px;border-radius:10px;border:none;background:var(--green);color:#03140b;font-weight:900;cursor:pointer">إرسال</button>
       </div>
       <div id="commentsList">${renderComments(app.id)}</div>
     </div>
   `;
   document.getElementById('detailOverlay').classList.add('open');
 }
-function closeDetail(){ document.getElementById('detailOverlay').classList.remove('open'); }
+function closeDetail(){
+  document.getElementById('detailOverlay').classList.remove('open');
+}
+function updateGateUI(){
+  const doneCount = (gateTasksDone.t1 ? 1 : 0) + (gateTasksDone.t2 ? 1 : 0);
+  const t1El = document.getElementById('gateTask1');
+  const t2El = document.getElementById('gateTask2');
+  const t1Status = document.getElementById('gateTask1Status');
+  const t2Status = document.getElementById('gateTask2Status');
+  const pText = document.getElementById('gateProgressText');
+  const pFill = document.getElementById('gateProgressFill');
+  const proceedBtn = document.getElementById('gateProceedBtn');
 
+  if(t1El) t1El.classList.toggle('done', gateTasksDone.t1);
+  if(t2El) t2El.classList.toggle('done', gateTasksDone.t2);
+  if(t1Status) t1Status.textContent = gateTasksDone.t1 ? 'مكتملة ✓' : 'غير مكتملة';
+  if(t2Status) t2Status.textContent = gateTasksDone.t2 ? 'مكتملة ✓' : 'غير مكتملة';
+  if(pText) pText.textContent = `${doneCount} / 2 مهام مكتملة`;
+  if(pFill) pFill.style.width = `${(doneCount / 2) * 100}%`;
+
+  if(proceedBtn){
+    if(doneCount === 2){
+      proceedBtn.disabled = false;
+      proceedBtn.innerHTML = '<i class="fa-solid fa-lock-open"></i> فتح رابط التحميل الآن';
+    } else {
+      proceedBtn.disabled = true;
+      proceedBtn.innerHTML = '<i class="fa-solid fa-lock"></i> أكمل المهمتين لفتح التحميل';
+    }
+  }
+}
+function completeGateTask(num){
+  if(num === 1) gateTasksDone.t1 = true;
+  if(num === 2) gateTasksDone.t2 = true;
+  updateGateUI();
+  if(gateTasksDone.t1 && gateTasksDone.t2){
+    toast('✅ اكتملت المهمتان! تم فتح رابط التحميل');
+  } else {
+    toast('✓ تم تسجيل المهمة — أكمل المهمة المتبقية');
+  }
+}
 function installApp(id){
   const app = apps.find(a=>a.id===id);
   if(!app) return;
-  if(app.maintenance) return toast('🛠️ Free Fire 2019 Mod Menu تحت الصيانة حالياً');
+  if(app.maintenance) return toast('🛠️ هذا العنصر تحت الصيانة حالياً');
   if(!app.url) return toast('الرابط غير متاح حالياً');
   pendingDownloadId = id;
+  gateTasksDone = { t1: false, t2: false };
+  updateGateUI();
   document.getElementById('gateOverlay').classList.add('open');
 }
 function closeGate(){
   pendingDownloadId = null;
+  gateTasksDone = { t1: false, t2: false };
+  updateGateUI();
   document.getElementById('gateOverlay').classList.remove('open');
 }
 function proceedDownload(){
   if(!pendingDownloadId) return;
+  if(!gateTasksDone.t1 || !gateTasksDone.t2){
+    return toast('يجب إتمام المهمتين أولاً لفتح رابط التحميل');
+  }
   const app = apps.find(a=>a.id===pendingDownloadId);
   const id = pendingDownloadId;
   incDownloads(id);
